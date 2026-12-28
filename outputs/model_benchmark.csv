@@ -1,0 +1,4 @@
+Model,Precision,Recall,F1_Score,Flagged_Count
+Z-Score Baseline,1.0,0.96,0.9796,288
+Isolation Forest,0.94,0.94,0.94,300
+Local Outlier Factor,0.0733,0.0733,0.0733,300
