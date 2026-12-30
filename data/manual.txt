@@ -1,0 +1,19 @@
+[BATTERY_VOLTAGE_DROP]
+Symptom: Sudden drop in bus voltage or abnormal discharge rate during orbital eclipse.
+Root Cause: Cell degradation, excessive payload draw, or thermal stress on lithium-ion pack.
+Action: Shed non-critical secondary payloads, switch to backup battery bank B, and monitor charge cycles over the next 2 orbits.
+
+[THERMAL_OVERHEAT]
+Symptom: Radiator or core avionics temperature exceeds nominal operating threshold.
+Root Cause: Direct solar exposure misalignment, louver jam, or coolant loop flow restriction.
+Action: Adjust spacecraft attitude to reduce solar incidence angle, command secondary radiator louvers open, and throttle high-power telemetry transmitters.
+
+[SOLAR_ARRAY_DEGRADATION]
+Symptom: Output current drops below expected baseline during full sunlight phase.
+Root Cause: Micrometeoroid impact, dust/debris accumulation, or gimbal tracking drift.
+Action: Recalibrate solar array tracking gimbal, verify bypass diode status, and log power budget deficit for mission planning.
+
+[ATTITUDE_DRIFT]
+Symptom: Unexpected angular velocity spike or pointing error beyond tolerance.
+Root Cause: Reaction wheel saturation, thruster valve leak, or star tracker blinding.
+Action: Initiate momentum dump using magnetorquers, switch to redundant star tracker unit, and verify thruster manifold pressure.
