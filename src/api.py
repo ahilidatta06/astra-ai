@@ -94,3 +94,34 @@ class ManualQuery(BaseModel):
 @app.post("/manual-search")
 def manual_search(payload: ManualQuery):
     return {"query": payload.query, "matches": search_manual(payload.query, k=2)}
+
+import io, csv
+from fastapi.responses import StreamingResponse
+from src.db import get_recent_logs, get_kpi_summary
+
+@app.get("/sql-logs")
+def sql_logs(limit: int = 20):
+    return {"logs": get_recent_logs(limit)}
+
+@app.get("/kpis")
+def kpis():
+    return get_kpi_summary()
+
+@app.get("/export-csv")
+def export_csv():
+    logs = get_recent_logs(limit=500)
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["id", "timestamp", "battery_voltage", "solar_current",
+                     "temperature_c", "reaction_wheel_rpm", "is_anomaly", "subsystem_alert"])
+    for row in logs:
+        writer.writerow([
+            row["id"], row["timestamp"], row["battery_voltage"], row["solar_current"],
+            row["temperature_c"], row["reaction_wheel_rpm"], row["is_anomaly"], row["subsystem_alert"]
+        ])
+    output.seek(0)
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=astra_telemetry_export.csv"}
+    )
