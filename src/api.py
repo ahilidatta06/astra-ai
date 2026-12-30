@@ -85,3 +85,12 @@ def predict_anomaly(data: TelemetryInput):
 @app.get("/dashboard")
 def serve_dashboard():
     return FileResponse("src/index.html")
+from pydantic import BaseModel
+from src.rag import search_manual
+
+class ManualQuery(BaseModel):
+    query: str
+
+@app.post("/manual-search")
+def manual_search(payload: ManualQuery):
+    return {"query": payload.query, "matches": search_manual(payload.query, k=2)}
