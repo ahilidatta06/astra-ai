@@ -1,3 +1,6 @@
+<img width="1358" height="557" alt="Screenshot 2027-01-01 012251" src="https://github.com/user-attachments/assets/d52acf8d-a31c-4646-854a-b106b22b44a0" />
+<img width="909" height="409" alt="Screenshot 2027-01-02 172156" src="https://github.com/user-attachments/assets/d9a7a86f-3a01-49c7-9dc4-1c74c8936110" />
+<img width="870" height="508" alt="Screenshot 2027-01-02 172210" src="https://github.com/user-attachments/assets/8cf2e17b-0b9b-42ab-a502-1ca6e246ed71" />
 Astra AI
 ========
 
